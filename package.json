@@ -1,6 +1,6 @@
 {
   "name": "man1indramayu",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -19,7 +19,9 @@
     "@supabase/supabase-js": "^2.89.0",
     "lucide-react": "^0.468.0",
     "motion": "^12.0.0",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.0"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

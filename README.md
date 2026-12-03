@@ -41,3 +41,7 @@ npm run build
 ```
 
 Logo berupa ikon buku sementara, bukan lambang resmi. Statistik, program resmi, profil, foto, dan prestasi perlu data terverifikasi dari pihak madrasah.
+
+## V2 — UI refresh
+
+Hero interaktif dengan miniatur arsip, bento 3+2, palet monokrom, ilustrasi UI dengan CSS, font lokal Inter dan Plus Jakarta Sans, filter langsung kategori/tingkat/tahun, grid/list, sortir, dan berbagi tautan. Ilustrasi hanya menggambarkan navigasi; bukan data prestasi. Status publikasi Supabase tetap dipertahankan.
