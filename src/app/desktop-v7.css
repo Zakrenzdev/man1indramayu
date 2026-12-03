@@ -144,3 +144,22 @@
 .gallery-hover-title{display:none}.gallery-lightbox{margin:auto}.gallery-lightbox:not([open]){display:none}
 @media(min-width:1024px){.gallery-hover-title{display:block;position:absolute;bottom:12px;left:14px;right:14px;z-index:2;font-size:17px;font-weight:650;color:white;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s;pointer-events:none}.gallery-cell>a:hover .gallery-hover-title,.gallery-cell>a:focus-visible .gallery-hover-title{opacity:1;transform:none}.landing-v6 .gallery-cell>a:focus-visible .gallery-image:after{opacity:1}.landing-v6 .hero-editorial h1{overflow-wrap:anywhere}.landing-v6 .campus-field-copy strong{overflow-wrap:anywhere}.footer-editorial .footer-main .brand{max-width:100%;min-width:0}.footer-editorial .footer-main .brand-copy{min-width:0}.footer-editorial .footer-main .brand strong{white-space:normal}}
 @media(min-width:1024px) and (prefers-reduced-motion:reduce){.header,.header .header-inner,.gallery-hover-title{transition:none!important}}
+
+/* Reserve desktop geometry; font preloading and metrics-matched fallback limit initial layout shift. */
+@media(min-width:1024px){
+ body{font-family:var(--desktop-inter-font),"Inter Variable",Arial,sans-serif}
+ h1,h2,h3,.brand strong{font-family:var(--desktop-jakarta-font),"Plus Jakarta Sans Variable",Arial,sans-serif}
+ .header .brand small{font-family:var(--desktop-inter-font),"Inter Variable",Arial,sans-serif}
+ .header{height:87px}
+ .header .header-inner{height:86px;min-height:86px}
+ .header.scrolled .header-inner{height:72px;min-height:72px}
+ .landing-v6 .hero-editorial h1{min-height:3.195em}
+ .landing-v6 .editorial-lead{min-height:5.16em}
+ .landing-v6 .hero-campus .campus-photo figcaption{height:76px}
+ .landing-v6 .hero-campus .campus-field{height:82px}
+ .landing-v6 .hero-campus .campus-field-copy{min-width:0}
+}
+@media(min-width:1024px) and (max-width:1359px){
+ .landing-v6 .hero-editorial h1{min-height:4.26em}
+ .landing-v6 .editorial-lead{min-height:6.88em}
+}

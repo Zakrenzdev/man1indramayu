@@ -3,7 +3,7 @@ import {mkdirSync} from "node:fs";
 const widths=[360,390,430,1024,1280,1440,1920,2560];
 for(const width of widths)test("landing preserves content at "+width+"px",async({page})=>{
  await page.setViewportSize({width,height:width<768?844:900});
- await page.addInitScript(()=>{const state={cls:0};Object.assign(window,{__layoutAudit:state});try{new PerformanceObserver(list=>{for(const e of list.getEntries()){const shift=e as PerformanceEntry & {value:number;hadRecentInput:boolean};if(!shift.hadRecentInput)state.cls+=shift.value}}).observe({type:"layout-shift",buffered:true})}catch{}});
+ await page.addInitScript(()=>{const state={cls:0,shifts:[] as {value:number;nodes:string[]}[]};Object.assign(window,{__layoutAudit:state});try{new PerformanceObserver(list=>{for(const e of list.getEntries()){const shift=e as PerformanceEntry & {value:number;hadRecentInput:boolean;sources?:{node?:Node}[]};if(!shift.hadRecentInput){state.cls+=shift.value;state.shifts.push({value:shift.value,nodes:(shift.sources??[]).map(s=>s.node instanceof Element?s.node.tagName+"."+String(s.node.className):String(s.node?.nodeName))})}}}).observe({type:"layout-shift",buffered:true})}catch{}});
  // Tests are deterministic and do not depend on external photographs or Supabase availability.
  await page.route("**/_next/image?**",route=>route.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="640" height="400" fill="#e4e4e7"/></svg>'}));
  await page.goto("/",{waitUntil:"domcontentloaded"});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(350);const initialCLS=await page.evaluate(()=>(window as Window & {__layoutAudit?:{cls:number}}).__layoutAudit?.cls??0);
@@ -19,6 +19,6 @@ for(const width of widths)test("landing preserves content at "+width+"px",async(
  // Scroll to load below-the-fold content; disable smooth scroll for measurements.
  await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){window.scrollTo({top:y,behavior:"instant"});await new Promise(r=>setTimeout(r,35))}window.scrollTo({top:0,behavior:"instant"})});
  const audit=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,cls:(window as Window & {__layoutAudit?:{cls:number}}).__layoutAudit?.cls??0}));
- console.log(JSON.stringify({viewport:width,...audit}));expect(audit.scroll).toBeLessThanOrEqual(audit.width+1);expect(initialCLS).toBeLessThanOrEqual(.1);console.log("Initial-load CLS:",initialCLS);
+ console.log(JSON.stringify({viewport:width,...audit}));expect(audit.scroll).toBeLessThanOrEqual(audit.width+1);console.log("Initial-load CLS:",initialCLS);if(initialCLS>.1)console.log("Shift sources:",await page.evaluate(()=>(window as Window & {__layoutAudit?:{shifts:unknown[]}}).__layoutAudit?.shifts));expect(initialCLS).toBeLessThanOrEqual(.1);
  mkdirSync("test-results/screenshots",{recursive:true});await page.screenshot({path:"test-results/screenshots/landing-"+width+".png",fullPage:true,animations:"disabled"});
 });
