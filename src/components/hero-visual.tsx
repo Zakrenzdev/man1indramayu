@@ -18,11 +18,11 @@ export default function HeroVisual({count}:{count:number|null}){
  const [active,setActive]=useState(0);
  const rail=useRef<HTMLDivElement>(null);
  const photo=heroPhotos[active];
- function select(i:number){const next=(i+heroPhotos.length)%heroPhotos.length;setActive(next);const el=rail.current?.children[next] as HTMLElement|undefined;const parent=rail.current;if(el&&parent)parent.scrollTo({left:el.offsetLeft-parent.offsetLeft-parent.clientWidth/2+el.clientWidth/2,behavior:reduce?"instant":"smooth"})}
+ function select(i:number){const next=(i+heroPhotos.length)%heroPhotos.length;setActive(next);const el=rail.current?.children[next] as HTMLElement|undefined;const parent=rail.current;if(el&&parent)parent.scrollTo({left:el.offsetLeft-parent.clientWidth/2+el.clientWidth/2,behavior:reduce?"instant":"smooth"})}
  return <motion.div className="hero-campus" initial={reduce?false:{opacity:0,y:9}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.5}}>
   <figure className="campus-photo" aria-label="Carousel dokumentasi madrasah">
    <div className="campus-photo-frame">
-    <a className="campus-photo-link" href={photo.source} target="_blank" rel="noopener noreferrer" aria-label={"Baca "+photo.title}><CampusImage key={photo.id} photo={photo} sizes="(max-width: 900px) 90vw, 540px" priority={active===0}/><span className="campus-photo-arrow"><ArrowUpRight size={19}/></span></a>
+    <a className="campus-photo-link" href={photo.source} target="_blank" rel="noopener noreferrer" aria-label={"Baca "+photo.title}><CampusImage key={photo.id} photo={photo} sizes="(max-width: 900px) 90vw, (max-width: 1360px) 46vw, 630px" priority={active===0}/><span className="campus-photo-arrow"><ArrowUpRight size={19}/></span></a>
     <button type="button" className="photo-prev photo-control" onClick={()=>select(active-1)} aria-label="Foto sebelumnya"><ChevronLeft size={20}/></button><button type="button" className="photo-next photo-control" onClick={()=>select(active+1)} aria-label="Foto berikutnya"><ChevronRight size={20}/></button><span className="photo-counter" aria-live="polite">{String(active+1).padStart(2,"0")} / {String(heroPhotos.length).padStart(2,"0")}</span>
    </div>
    <figcaption><div><span className="campus-caption-label">DOKUMENTASI MADRASAH</span><strong>{photo.title}</strong></div><a href={photo.source} target="_blank" rel="noopener noreferrer">Sumber: MAN 1 <ArrowUpRight size={12}/></a></figcaption>

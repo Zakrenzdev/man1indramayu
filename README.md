@@ -57,3 +57,6 @@ Mobile-first hero, explicit spacing between animated words, compact collection i
 
 ## Landing V6
 Adds campus photo carousel, stats, latest achievement slider, about, gallery and closing CTA while retaining original sections. Photo sources and editable placeholder stats: `src/lib/campus-content.ts`. Published Supabase statistics take precedence; unknown numbers are displayed as dashes. External photos are optimized through Next Image with fallback; confirm usage rights and availability before official launch. Contact from school admissions information; no new database migration needed.
+
+## V7 — Monochrome desktop
+Restores neutral UI; category colors unchanged. Desktop layout is scoped to 1024px+ in `src/app/desktop-v7.css`. Gallery retains source links and opens a keyboard-accessible lightbox on desktop. Browser tests cover 360, 390, 430, 1024, 1280, 1440, 1920 and 2560px with placeholder image responses and no database dependency. Run `npm run build`, `npx playwright install chromium`, then `npm run test:responsive`. Tests check visible content, horizontal overflow, CLS and carousel/lightbox interactions; live photo and production checks remain separate.

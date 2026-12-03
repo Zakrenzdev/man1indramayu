@@ -1,0 +1,24 @@
+import {test,expect} from "@playwright/test";
+import {mkdirSync} from "node:fs";
+const widths=[360,390,430,1024,1280,1440,1920,2560];
+for(const width of widths)test("landing preserves content at "+width+"px",async({page})=>{
+ await page.setViewportSize({width,height:width<768?844:900});
+ await page.addInitScript(()=>{const state={cls:0};Object.assign(window,{__layoutAudit:state});try{new PerformanceObserver(list=>{for(const e of list.getEntries()){const shift=e as PerformanceEntry & {value:number;hadRecentInput:boolean};if(!shift.hadRecentInput)state.cls+=shift.value}}).observe({type:"layout-shift",buffered:true})}catch{}});
+ // Tests are deterministic and do not depend on external photographs or Supabase availability.
+ await page.route("**/_next/image?**",route=>route.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="640" height="400" fill="#e4e4e7"/></svg>'}));
+ await page.goto("/",{waitUntil:"domcontentloaded"});await page.evaluate(()=>document.fonts.ready);
+ const required=["Portofolio Madrasah","Indramayu, Jawa Barat","MAN 1 Indramayu","AKREDITASI A","Kementerian Agama Kab. Indramayu","Profil, informasi & prestasi","Mencetak Generasi Unggul, Berkarakter & Berprestasi.","Lihat Portofolio","Profil Madrasah","Prestasi di Jumpa Pelajar Islam","Sumber: MAN 1","Bidang portofolio","Akademik","Riset & teknologi","Keagamaan","Seni & olahraga","Beragam potensi.","Satu ruang karya.","Temukan karya dengan mudah","Rekam jejak siswa.","Arsip sedang disiapkan","Jelajahi sesuai minatmu.","Mulai dari pencarian","Persempit hasil","Buka detail karya","Di balik setiap karya,","ada sebuah perjalanan.","Kenali madrasah","MADRASAH DALAM ANGKA","Prestasi terbaru.","Madrasah yang terus bertumbuh.","Galeri madrasah.","Jelajahi seluruh portofolio.","Kontak & media","Alamat madrasah","Buka peta lokasi"];
+ for(const label of required){const loc=page.getByText(label,{exact:false});await expect(loc.first()).toBeAttached();expect(await loc.count()).toBeGreaterThan(0);expect(await loc.evaluateAll(nodes=>nodes.some(n=>{const r=n.getBoundingClientRect();const style=getComputedStyle(n);return r.width>0&&r.height>0&&style.visibility!=="hidden"&&style.display!=="none"}))).toBeTruthy()}
+ await expect(page.locator(".bento-card")).toHaveCount(5);await expect(page.locator(".campus-field")).toHaveCount(4);await expect(page.locator(".guide-item")).toHaveCount(3);await expect(page.locator(".photo-thumb")).toHaveCount(6);await expect(page.locator(".landing-stat")).toHaveCount(4);await expect(page.locator(".gallery-cell")).toHaveCount(6);
+ await expect(page.locator(".hs-query input")).toBeVisible();await expect(page.locator(".hs-submit")).toBeVisible();
+ await page.locator(".hs-category-trigger").click();await expect(page.locator(".hs-dropdown")).toBeVisible();await page.keyboard.press("Escape");
+ if(width<768){await expect(page.locator(".mobile-menu-trigger")).toBeVisible();await page.locator(".mobile-menu-trigger").click();await expect(page.locator(".mobile-menu-panel")).toBeVisible();await page.keyboard.press("Escape");}
+ else if(width>=1024){await expect(page.locator(".header-action")).toBeVisible();await expect(page.locator(".nav")).toBeVisible();}
+ await page.locator(".photo-next").click();await expect(page.locator(".photo-thumb").nth(1)).toHaveAttribute("aria-pressed","true");await page.locator(".photo-prev").click();
+ if(width>=1024){const rail=page.locator(".achievement-track");await rail.focus();await page.keyboard.press("ArrowRight");await expect.poll(()=>rail.evaluate(e=>e.scrollLeft)).toBeGreaterThan(0);const item=page.locator(".gallery-cell a").first();await item.click();await expect(page.locator(".gallery-lightbox")).toBeVisible();await page.keyboard.press("ArrowRight");await expect(page.locator(".gallery-lightbox-actions span")).toHaveText("2 / 6");await page.keyboard.press("Escape");await expect(page.locator(".gallery-lightbox")).not.toBeVisible();}
+ // Scroll to load below-the-fold content; disable smooth scroll for measurements.
+ await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=700){window.scrollTo({top:y,behavior:"instant"});await new Promise(r=>setTimeout(r,35))}window.scrollTo({top:0,behavior:"instant"})});
+ const audit=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,cls:(window as Window & {__layoutAudit?:{cls:number}}).__layoutAudit?.cls??0}));
+ console.log(JSON.stringify({viewport:width,...audit}));expect(audit.scroll).toBeLessThanOrEqual(audit.width+1);expect(audit.cls).toBeLessThanOrEqual(.1);
+ mkdirSync("test-results/screenshots",{recursive:true});await page.screenshot({path:"test-results/screenshots/landing-"+width+".png",fullPage:true,animations:"disabled"});
+});
