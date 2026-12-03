@@ -1,6 +1,6 @@
 # MAN 1 Indramayu — Portofolio Madrasah
 
-Portal dokumentasi dengan Next.js App Router, React 19, TypeScript, Tailwind CSS 4, Motion, Lucide dan Supabase. Desain monokrom editorial, aksen hijau, responsif, dan navigasi multi-halaman.
+Portal dokumentasi dengan Next.js App Router, React 19, TypeScript, Tailwind CSS 4, GSAP, ScrollTrigger, Lenis, Motion, Lucide dan Supabase. Desain monokrom editorial, responsif, dan navigasi multi-halaman.
 
 ## Instalasi lokal
 
@@ -40,23 +40,26 @@ npm run lint
 npm run build
 ```
 
-Logo berupa ikon buku sementara, bukan lambang resmi. Statistik, program resmi, profil, foto, dan prestasi perlu data terverifikasi dari pihak madrasah.
+Logo berupa ikon wisuda sementara, bukan lambang resmi. Statistik, program resmi, profil, foto, dan prestasi perlu data terverifikasi dari pihak madrasah.
 
-## V2 — UI refresh
+## Struktur tampilan dan animasi
 
-Hero interaktif dengan miniatur arsip, bento 3+2, palet monokrom, ilustrasi UI dengan CSS, font lokal Inter dan Plus Jakarta Sans, filter langsung kategori/tingkat/tahun, grid/list, sortir, dan berbagi tautan. Ilustrasi hanya menggambarkan navigasi; bukan data prestasi. Status publikasi Supabase tetap dipertahankan.
+- `src/app/globals.css`: gaya dasar dan komponen umum.
+- `src/app/landing.css`: gaya beranda dan dokumentasi madrasah.
+- `src/app/desktop.css`: penyesuaian layar desktop.
+- `src/app/animations.css`: gaya pendukung animasi.
+- `src/lib/animation-config.ts`: konfigurasi animasi bersama.
+- `src/components/gsap-kit.tsx`: intro hero, reveal, parallax dan ambient.
+- `src/components/motion-kit.tsx`: smooth scroll, interaksi dan angka statistik.
 
-## V3 — Motion
+Pencarian beranda menggunakan form GET asli. GSAP menangani animasi scroll dan timeline; Motion menangani interaksi komponen; Lenis menangani smooth scroll dengan sinkronisasi GSAP ticker. Preferensi reduced motion dihormati. Sumber foto dan statistik default berada di `src/lib/campus-content.ts`; pastikan hak penggunaan foto dan data resmi sebelum peluncuran.
 
-Tema tetap hitam putih bersih. Stylesheet digabung dalam satu file (`src/app/globals.css`). Animasi: judul hero per kata, latar titik bergerak, hero miring mengikuti kursor, marquee bidang, angka statistik naik, sorot kursor pada kartu, filter arsip beranimasi, transisi halaman, pil navigasi, tombol magnetik, progres scroll, smooth scroll (Lenis). Nonaktif otomatis saat reduced motion.
+## Pengujian browser
 
-Jalankan `npm install` (dependensi baru: lenis).
+```sh
+npm run build
+npx playwright install chromium
+npm run test:responsive
+````
 
-## V4 — Editorial collection
-Mobile-first hero, explicit spacing between animated words, compact collection index, illustrated bento, compact empty archive, search guide, stable sticky navigation, native touch scrolling, and updated footer. No database migration or publication changes.
-
-## Landing V6
-Adds campus photo carousel, stats, latest achievement slider, about, gallery and closing CTA while retaining original sections. Photo sources and editable placeholder stats: `src/lib/campus-content.ts`. Published Supabase statistics take precedence; unknown numbers are displayed as dashes. External photos are optimized through Next Image with fallback; confirm usage rights and availability before official launch. Contact from school admissions information; no new database migration needed.
-
-## V7 — Monochrome desktop
-Restores neutral UI; category colors unchanged. Desktop layout is scoped to 1024px+ in `src/app/desktop-v7.css`. Gallery retains source links and opens a keyboard-accessible lightbox on desktop. Browser tests cover 360, 390, 430, 1024, 1280, 1440, 1920 and 2560px with placeholder image responses and no database dependency. Run `npm run build`, `npx playwright install chromium`, then `npm run test:responsive`. Tests check visible content, horizontal overflow, CLS and carousel/lightbox interactions; live photo and production checks remain separate.
+Tes mencakup responsivitas, overflow, CLS, carousel, lightbox, pencarian, reduced motion, serta keterbacaan konten tanpa JavaScript.

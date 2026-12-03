@@ -1,16 +1,16 @@
 /* Landing V6 — additive, scoped design */
-.landing-v6 .section{padding-block:clamp(38px,5vw,66px)}
-.landing-v6 .institutional-hero{padding-block:clamp(30px,4vw,58px) 36px}
-.landing-v6 .institutional-hero .hero-composition{gap:clamp(22px,4vw,54px)}
-.landing-v6 .hero-editorial h1{line-height:1.12;letter-spacing:-.035em}
-.landing-v6 .editorial-lead,.landing-v6 .section-heading p:not(.kicker),.landing-v6 .bento-heading>p,.landing-v6 .bento-copy p,.landing-v6 .guide-item p,.landing-v6 .archive-placeholder p{color:#484b4d}
-.landing-v6 .campus-label{background:#f4f4f5;border-color:#e4e4e7;color:#18181b}
-.landing-v6 .editorial-dot{background:#18181b}
-.landing-v6 .hero-actions{align-items:center;gap:14px;margin-top:14px}
-.landing-v6 .hero-secondary{border-color:#d4d4d8;color:#18181b;background:white}
-.landing-v6 .hs-submit{background:#18181b;border-color:#18181b}.landing-v6 .hs-submit:hover{background:#18181b;border-color:#18181b}
-.landing-v6 .hs-query-body input::placeholder{color:#565760}
-.landing-v6 .hs-query-body label,.landing-v6 .hs-category-copy small{color:#484b4d}
+.landing-page .section{padding-block:clamp(38px,5vw,66px)}
+.landing-page .institutional-hero{padding-block:clamp(30px,4vw,58px) 36px}
+.landing-page .institutional-hero .hero-composition{gap:clamp(22px,4vw,54px)}
+.landing-page .hero-editorial h1{line-height:1.12;letter-spacing:-.035em}
+.landing-page .editorial-lead,.landing-page .section-heading p:not(.kicker),.landing-page .bento-heading>p,.landing-page .bento-copy p,.landing-page .guide-item p,.landing-page .archive-placeholder p{color:#484b4d}
+.landing-page .campus-label{background:#f4f4f5;border-color:#e4e4e7;color:#18181b}
+.landing-page .editorial-dot{background:#18181b}
+.landing-page .hero-actions{align-items:center;gap:14px;margin-top:14px}
+.landing-page .hero-secondary{border-color:#d4d4d8;color:#18181b;background:white}
+.landing-page .hs-submit{background:#18181b;border-color:#18181b}.landing-page .hs-submit:hover{background:#18181b;border-color:#18181b}
+.landing-page .hs-query-body input::placeholder{color:#565760}
+.landing-page .hs-query-body label,.landing-page .hs-category-copy small{color:#484b4d}
 .header.scrolled{box-shadow:0 4px 18px #18181b12;border-bottom-color:#e4e4e7}
 .header .brand-mobile-tag{color:#18181b;background:#f4f4f5;border-color:#e4e4e7}
 .campus-photo-frame .campus-photo-link{position:absolute;inset:0;display:block}
@@ -23,11 +23,11 @@
 .photo-thumb img{object-fit:cover}.photo-thumb[aria-pressed=true]{border-color:#18181b;box-shadow:0 0 0 1px #18181b}
 .photo-thumb .campus-image-fallback span{display:none}.thumb-index{position:absolute;bottom:2px;right:3px;background:#18181bbd;color:#fff;font:9px monospace;padding:2px 3px;border-radius:3px}
 .photo-indicators{display:flex;align-items:center;justify-content:center;gap:2px;padding:0 0 6px}.photo-indicators button{width:24px;height:24px;display:grid;place-items:center}.photo-indicators button:before{content:"";width:6px;height:6px;background:#b5b5bd;border-radius:99px}.photo-indicators button[aria-current=true]:before{width:17px;background:#18181b}
-.landing-v6 .bento-art.art-faith,.landing-v6 .bento-art.art-creative{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:10px}
-.landing-v6 .art-faith .book-cover{position:relative;flex:none;width:112px;height:110px;transform:rotate(-5deg);gap:8px}
-.landing-v6 .book-cover span{font-size:8px;letter-spacing:.045em;white-space:nowrap;text-align:center;padding-inline:3px}
-.landing-v6 .art-faith .faith-tag,.landing-v6 .art-creative .creative-tag{position:relative;inset:auto;transform:none;flex:none;max-width:100%;white-space:normal;text-align:center;font-size:10px;line-height:1.2}
-.landing-v6 .art-creative .creative-sheet{flex:none;transform:rotate(-4deg);width:132px}
+.landing-page .bento-art.art-faith,.landing-page .bento-art.art-creative{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:10px}
+.landing-page .art-faith .book-cover{position:relative;flex:none;width:112px;height:110px;transform:rotate(-5deg);gap:8px}
+.landing-page .book-cover span{font-size:8px;letter-spacing:.045em;white-space:nowrap;text-align:center;padding-inline:3px}
+.landing-page .art-faith .faith-tag,.landing-page .art-creative .creative-tag{position:relative;inset:auto;transform:none;flex:none;max-width:100%;white-space:normal;text-align:center;font-size:10px;line-height:1.2}
+.landing-page .art-creative .creative-sheet{flex:none;transform:rotate(-4deg);width:132px}
 .landing-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:23px}
 .landing-heading h2,.about-copy h2,.closing-panel h2{font-size:clamp(29px,4vw,43px);font-weight:720;letter-spacing:-.035em;line-height:1.15}
 .landing-heading p:not(.kicker),.about-copy p:not(.kicker),.closing-panel p:not(.kicker){color:#484b4d;font-size:14px;line-height:1.7;margin-top:10px;max-width:620px}
@@ -53,14 +53,14 @@
 .activity-masonry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:6px;gap:10px}
 .gallery-cell{grid-row:span 16;min-width:0}.gallery-cell:nth-child(3n+1){grid-row:span 21}.gallery-cell>a{height:100%;display:flex;flex-direction:column;border:1px solid #e4e4e7;border-radius:12px;overflow:hidden;background:white}
 .gallery-image{position:relative;flex:1;min-height:0;background:#f0f0f2;overflow:hidden}.gallery-image img{object-fit:cover;transition:transform .35s}.gallery-caption{display:flex;justify-content:space-between;gap:5px;align-items:center;padding:9px 10px;font-size:12px;font-weight:600;line-height:1.4;color:#34343a}.gallery-caption svg{flex:none}
-.landing-v6 .guide-item{display:block;height:100%}.guide-reveal{min-width:0}
-.landing-v6 .cta-wrap{padding-bottom:16px}
-.landing-v6 .landing-closing{padding-top:12px}
+.landing-page .guide-item{display:block;height:100%}.guide-reveal{min-width:0}
+.landing-page .cta-wrap{padding-bottom:16px}
+.landing-page .landing-closing{padding-top:12px}
 .closing-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(22px,4vw,40px);background:#f4f4f5;border:1px solid #e4e4e7;border-radius:16px}.closing-panel h2,.closing-panel .kicker{color:#18181b}.closing-button{background:#18181b;border-color:#18181b;white-space:normal;text-align:left}
 .footer-editorial .footer-main{grid-template-columns:1.65fr 1fr 1fr 1.2fr}.footer-contact a{overflow-wrap:anywhere}.footer-address{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid #e4e4e7;padding:18px 0}.footer-address>div{display:flex;gap:11px;align-items:center}.footer-address>div>svg{flex:none;color:#18181b}.footer-address h3{font-size:14px}.footer-address p{font-size:12px;color:#484b4d;margin-top:4px;max-width:520px}
 @media(hover:hover) and (pointer:fine){.achievement-card:hover,.gallery-cell>a:hover{border-color:#a1a1aa;box-shadow:0 6px 18px #18181b10}.gallery-cell>a:hover img{transform:scale(1.035)}}
-@media(prefers-reduced-motion:no-preference){.landing-v6 .button:active,.landing-v6 .hs-submit:active,.photo-control:active,.slider-controls button:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:no-preference){.landing-page .button:active,.landing-page .hs-submit:active,.photo-control:active,.slider-controls button:active{transform:scale(.98)}}
 @media(max-width:900px){.achievement-card{flex-basis:calc((100% - 12px)/2)}.footer-editorial .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.landing-v6 .institutional-hero{padding-top:30px}.landing-v6 .section{padding-block:36px}.landing-stats .section{padding-block:22px}.landing-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.landing-stat{padding:14px}.landing-stat>svg{margin-bottom:9px}.landing-stat strong{font-size:29px}.landing-stat h3{font-size:13px}.about-layout{grid-template-columns:1fr;gap:18px}.about-photo{aspect-ratio:16/10}.landing-heading{margin-bottom:16px;align-items:flex-end;gap:8px}.landing-heading h2,.about-copy h2,.closing-panel h2{font-size:29px}.landing-heading p:not(.kicker),.about-copy p:not(.kicker){font-size:13px}.activity-masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.gallery-cell{grid-row:span 16}.gallery-cell:nth-child(3n+1){grid-row:span 20}.gallery-caption{font-size:11px;padding:8px}.closing-panel{align-items:flex-start;flex-direction:column;gap:16px}.footer-editorial .footer-main{grid-template-columns:1fr 1fr}.footer-editorial .footer-main>div:first-child{grid-column:1/-1}.footer-contact{grid-column:1/-1}.footer-address{flex-direction:column;align-items:flex-start}.landing-v6 .cta-wrap{padding-bottom:14px}.landing-v6 .landing-closing{padding-top:10px}}
-@media(max-width:480px){.landing-v6 .institutional-hero{padding-top:28px;padding-bottom:26px}.landing-v6 .hero-editorial h1{line-height:1.16}.landing-v6 .hero-actions .hero-secondary{min-height:42px;padding-inline:13px}.photo-thumb{flex-basis:70px}.photo-control{width:38px;height:38px}.landing-v6 .bento-art.art-faith,.landing-v6 .bento-art.art-creative{height:151px;min-height:151px;gap:7px;padding:6px}.landing-v6 .art-faith .book-cover{width:88px;height:94px;gap:6px}.landing-v6 .book-cover span{font-size:7px}.landing-v6 .art-creative .creative-sheet{width:104px;padding:8px}.landing-v6 .art-faith .faith-tag,.landing-v6 .art-creative .creative-tag{font-size:8px;padding:4px 5px}.achievement-card{flex-basis:82%}.slider-controls{gap:4px}.slider-controls button{width:36px;height:36px}.achievement-body h3{font-size:16px}.gallery-cell{grid-row:span 14}.gallery-cell:nth-child(3n+1){grid-row:span 18}}
-@media(prefers-reduced-motion:reduce){.landing-v6 *,.landing-v6 *:before,.landing-v6 *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:760px){.landing-page .institutional-hero{padding-top:30px}.landing-page .section{padding-block:36px}.landing-stats .section{padding-block:22px}.landing-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.landing-stat{padding:14px}.landing-stat>svg{margin-bottom:9px}.landing-stat strong{font-size:29px}.landing-stat h3{font-size:13px}.about-layout{grid-template-columns:1fr;gap:18px}.about-photo{aspect-ratio:16/10}.landing-heading{margin-bottom:16px;align-items:flex-end;gap:8px}.landing-heading h2,.about-copy h2,.closing-panel h2{font-size:29px}.landing-heading p:not(.kicker),.about-copy p:not(.kicker){font-size:13px}.activity-masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.gallery-cell{grid-row:span 16}.gallery-cell:nth-child(3n+1){grid-row:span 20}.gallery-caption{font-size:11px;padding:8px}.closing-panel{align-items:flex-start;flex-direction:column;gap:16px}.footer-editorial .footer-main{grid-template-columns:1fr 1fr}.footer-editorial .footer-main>div:first-child{grid-column:1/-1}.footer-contact{grid-column:1/-1}.footer-address{flex-direction:column;align-items:flex-start}.landing-page .cta-wrap{padding-bottom:14px}.landing-page .landing-closing{padding-top:10px}}
+@media(max-width:480px){.landing-page .institutional-hero{padding-top:28px;padding-bottom:26px}.landing-page .hero-editorial h1{line-height:1.16}.landing-page .hero-actions .hero-secondary{min-height:42px;padding-inline:13px}.photo-thumb{flex-basis:70px}.photo-control{width:38px;height:38px}.landing-page .bento-art.art-faith,.landing-page .bento-art.art-creative{height:151px;min-height:151px;gap:7px;padding:6px}.landing-page .art-faith .book-cover{width:88px;height:94px;gap:6px}.landing-page .book-cover span{font-size:7px}.landing-page .art-creative .creative-sheet{width:104px;padding:8px}.landing-page .art-faith .faith-tag,.landing-page .art-creative .creative-tag{font-size:8px;padding:4px 5px}.achievement-card{flex-basis:82%}.slider-controls{gap:4px}.slider-controls button{width:36px;height:36px}.achievement-body h3{font-size:16px}.gallery-cell{grid-row:span 14}.gallery-cell:nth-child(3n+1){grid-row:span 18}}
+@media(prefers-reduced-motion:reduce){.landing-page *,.landing-page *:before,.landing-page *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
