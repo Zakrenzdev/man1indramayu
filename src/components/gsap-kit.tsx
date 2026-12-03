@@ -26,7 +26,7 @@ export function ScrollReveal({children,className,order=0,delay=0,immediate=false
 export function LandingMotion({children}:{children:ReactNode}){
  const root=useRef<HTMLDivElement>(null);
  const reduced=useReducedMotion();
- useGSAP(()=>{
+ useGSAP((_context,contextSafe)=>{
   const el=root.current;
   if(!el || reduced || window.matchMedia(animation.reduced).matches)return;
   const mobile=window.innerWidth<768;
