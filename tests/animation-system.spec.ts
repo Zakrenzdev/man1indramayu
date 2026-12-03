@@ -21,3 +21,15 @@ test("original search still submits keyword via GET",async({page})=>{
  await page.locator(".hs-submit").click();
  await expect(page).toHaveURL(/\/portofolio\?[^#]*q=riset/);
 });
+
+test("landing content remains visible without JavaScript",async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});
+ try{
+  const page=await context.newPage();
+  await page.goto("/");
+  await expect(page.locator(".hero-editorial h1")).toBeVisible();
+  await expect(page.locator(".hero-editorial h1")).toHaveText("Mencetak Generasi Unggul, Berkarakter & Berprestasi.");
+  await expect(page.locator(".hs-submit")).toBeVisible();
+  await expect(page.locator(".landing-stat").first()).toBeVisible();
+ }finally{await context.close()}
+});

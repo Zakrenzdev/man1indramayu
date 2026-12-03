@@ -1,6 +1,6 @@
 "use client";
 import { useEffect,useRef,type ReactNode,type PointerEvent } from "react";
-import { motion,useMotionValue,useReducedMotion,useSpring } from "motion/react";
+import { MotionConfig,motion,useMotionValue,useReducedMotion,useSpring } from "motion/react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +8,8 @@ import { useGSAP } from "@gsap/react";
 import { animation } from "@/lib/animation-config";
 
 gsap.registerPlugin(ScrollTrigger,useGSAP);
+
+export function MotionPreferences({children}:{children:ReactNode}){return <MotionConfig reducedMotion="user">{children}</MotionConfig>}
 
 export function SmoothScroll(){
  const reduce=useReducedMotion();
@@ -47,7 +49,8 @@ export function CountUp({value}:{value:string}){
   const match=value.match(/^(\D*?)(\d+)(\D*)$/);
   if(!el||!match||reduce||window.matchMedia(animation.reduced).matches)return;
   const count={number:0};
-  ScrollTrigger.create({trigger:el,start:"top 92%",once:true,onEnter:()=>gsap.to(count,{number:Number(match[2]),duration:1.25,ease:animation.ease,onUpdate:()=>{el.textContent=match[1]+Math.round(count.number)+match[3]},onComplete:()=>{el.textContent=value}})});
+  const tween=gsap.to(count,{paused:true,number:Number(match[2]),duration:1.25,ease:animation.ease,onUpdate:()=>{el.textContent=match[1]+Math.round(count.number)+match[3]},onComplete:()=>{el.textContent=value}});
+  ScrollTrigger.create({trigger:el,start:"top 92%",once:true,onEnter:()=>{tween.play()}});
   return()=>{el.textContent=value};
  },{scope:ref,dependencies:[reduce,value],revertOnUpdate:true});
  return <span ref={ref} className="count-up">{value}</span>;
