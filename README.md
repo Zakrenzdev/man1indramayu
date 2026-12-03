@@ -54,3 +54,6 @@ Jalankan `npm install` (dependensi baru: lenis).
 
 ## V4 — Editorial collection
 Mobile-first hero, explicit spacing between animated words, compact collection index, illustrated bento, compact empty archive, search guide, stable sticky navigation, native touch scrolling, and updated footer. No database migration or publication changes.
+
+## Landing V6
+Adds campus photo carousel, stats, latest achievement slider, about, gallery and closing CTA while retaining original sections. Photo sources and editable placeholder stats: `src/lib/campus-content.ts`. Published Supabase statistics take precedence; unknown numbers are displayed as dashes. External photos are optimized through Next Image with fallback; confirm usage rights and availability before official launch. Contact from school admissions information; no new database migration needed.
