@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="shell section" role="status"><p className="kicker">MEMUAT HALAMAN</p><div className="skeleton title-skeleton"/><div className="skeleton"/><div className="portfolio-grid">{[1,2,3].map(i=><div key={i} className="skeleton card-skeleton"/>)}</div><span className="sr-only">Sedang memuat konten</span></div>}
