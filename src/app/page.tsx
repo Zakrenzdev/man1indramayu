@@ -16,10 +16,10 @@ export default async function Home(){
  <section className="home-hero hero-v5 institutional-hero">
   <div className="shell hero-composition">
    <div className="hero-editorial">
-    <Reveal><div className="editorial-label institutional-label"><span className="editorial-dot" aria-hidden="true"/><span>PORTOFOLIO MADRASAH</span><span className="label-rule" aria-hidden="true"/><span>MAN 1 INDRAMAYU</span></div>
+    <Reveal><div className="editorial-label institutional-label campus-label"><span className="editorial-dot" aria-hidden="true"/> Profil, informasi &amp; prestasi</div>
     <h1>Mencetak Generasi Unggul, Berkarakter &amp; Berprestasi.</h1>
     <p className="editorial-lead">Etalase resmi rekam jejak akademik, riset ilmiah madrasah, inovasi teknologi siswa, serta capaian kompetisi tingkat provinsi hingga nasional MAN 1 Indramayu.</p></Reveal>
-    <Reveal delay={.12}><HeroSearch/><div className="hero-actions"><Link className="button secondary-button" href="/portofolio">Lihat Portofolio <ArrowUpRight size={16}/></Link><Link className="hero-text-link" href="/profil">Profil Madrasah <ArrowRight size={16}/></Link></div></Reveal>
+    <Reveal delay={.12}><HeroSearch/><div className="hero-actions"><Link className="hero-text-link" href="/profil">Profil Madrasah <ArrowRight size={16}/></Link></div></Reveal>
    </div>
    <HeroVisual count={archive.state==="ready"?archive.items.length:null}/>
   </div>
