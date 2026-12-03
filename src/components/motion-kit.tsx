@@ -6,7 +6,7 @@ import Lenis from "lenis";
 export function SmoothScroll(){
  const reduce=useReducedMotion();
  useEffect(()=>{
-  if(reduce)return;
+  if(reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
   const lenis=new Lenis({lerp:.09,wheelMultiplier:.95});
   let id=0;const raf=(t:number)=>{lenis.raf(t);id=requestAnimationFrame(raf)};id=requestAnimationFrame(raf);
   return()=>{cancelAnimationFrame(id);lenis.destroy()};
@@ -23,7 +23,7 @@ export function ScrollProgress(){
 export function SplitHeading({lines}:{lines:string[]}){
  const reduce=useReducedMotion();
  let n=0;
- return <h1 aria-label={lines.join(" ")}>{lines.map((line,li)=><span key={li} className={li%2?"sl alt":"sl"} aria-hidden="true">{line.split(" ").map(w=>{const i=n++;return <span className="sw" key={i}><motion.span className="swi" initial={reduce?false:{y:"112%",rotate:4}} animate={{y:0,rotate:0}} transition={{duration:.85,delay:.1+i*.07,ease:[.22,1,.36,1]}}>{w}</motion.span>{" "}</span>})}</span>)}</h1>;
+ return <h1 aria-label={lines.join(" ")}>{lines.map((line,li)=><span key={li} className={li%2?"sl alt":"sl"} aria-hidden="true">{line.split(" ").map(w=>{const i=n++;return <span className="sw" key={i}><motion.span className="swi" initial={reduce?false:{y:"105%"}} animate={{y:0}} transition={{duration:reduce?0:.62,delay:reduce?0:.07+i*.055,ease:[.22,1,.36,1]}}>{w}</motion.span></span>})}</span>)}</h1>;
 }
 
 export function CountUp({value}:{value:string}){
@@ -45,7 +45,7 @@ export function Magnetic({children}:{children:ReactNode}){
  const reduce=useReducedMotion();
  const x=useMotionValue(0),y=useMotionValue(0);
  const sx=useSpring(x,{stiffness:220,damping:18}),sy=useSpring(y,{stiffness:220,damping:18});
- return <motion.div className="magnetic" style={{x:sx,y:sy}} onPointerMove={e=>{if(reduce)return;const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left-r.width/2)*.25);y.set((e.clientY-r.top-r.height/2)*.35)}} onPointerLeave={()=>{x.set(0);y.set(0)}}>{children}</motion.div>;
+ return <motion.div className="magnetic" style={{x:sx,y:sy}} onPointerMove={e=>{if(reduce||e.pointerType!=="mouse")return;const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left-r.width/2)*.25);y.set((e.clientY-r.top-r.height/2)*.35)}} onPointerLeave={()=>{x.set(0);y.set(0)}}>{children}</motion.div>;
 }
 
 export function spot(e:PointerEvent<HTMLElement>){

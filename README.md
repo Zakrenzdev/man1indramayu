@@ -51,3 +51,6 @@ Hero interaktif dengan miniatur arsip, bento 3+2, palet monokrom, ilustrasi UI d
 Tema tetap hitam putih bersih. Stylesheet digabung dalam satu file (`src/app/globals.css`). Animasi: judul hero per kata, latar titik bergerak, hero miring mengikuti kursor, marquee bidang, angka statistik naik, sorot kursor pada kartu, filter arsip beranimasi, transisi halaman, pil navigasi, tombol magnetik, progres scroll, smooth scroll (Lenis). Nonaktif otomatis saat reduced motion.
 
 Jalankan `npm install` (dependensi baru: lenis).
+
+## V4 — Editorial collection
+Mobile-first hero, explicit spacing between animated words, compact collection index, illustrated bento, compact empty archive, search guide, stable sticky navigation, native touch scrolling, and updated footer. No database migration or publication changes.

@@ -1,22 +1,35 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Search, SlidersHorizontal, FolderOpen } from "lucide-react";
 import Reveal from "@/components/reveal";
-import { SplitHeading,CountUp,Magnetic } from "@/components/motion-kit";
+import { SplitHeading, CountUp } from "@/components/motion-kit";
 import SearchForm from "@/components/search";
 import HeroVisual from "@/components/hero-visual";
-import Bento,{InView} from "@/components/bento";
+import Bento from "@/components/bento";
 import HomeArchive from "@/components/home-archive";
-import { CategoryIcon } from "@/components/portfolio";
-import { categories } from "@/lib/sections";
-import { getPortfolios,getStats } from "@/lib/data";
+import { getPortfolios, getStats } from "@/lib/data";
+
 export const dynamic="force-dynamic";
+
 export default async function Home(){
  const [archive,stats]=await Promise.all([getPortfolios(),getStats()]);
- return <><section className="hero hero-v2"><div className="shell hero-inner"><Reveal><div className="eyebrow"><span className="status-dot"/> PORTOFOLIO MADRASAH <span className="eyebrow-divider"/> MAN 1 INDRAMAYU</div><SplitHeading lines={["Mencetak generasi unggul,","berkarakter & berprestasi."]}/><p className="hero-copy">Ruang digital untuk mendokumentasikan karya, perjalanan belajar, dan prestasi siswa MAN 1 Indramayu.</p></Reveal><Reveal delay={.1}><SearchForm/><div className="hero-points"><span><Check size={15}/> Karya siswa</span><span><Check size={15}/> Arsip prestasi</span><span><Check size={15}/> Data terkurasi</span></div></Reveal><HeroVisual count={archive.state==="ready"?archive.items.length:null}/></div></section>
- <div className="marquee" aria-hidden="true"><div className="marquee-track">{[0,1].map(k=><div className="marquee-group" key={k}>{[...categories.map(c=>c.name),"MAN 1 Indramayu","Karya siswa","Arsip prestasi"].map(t=><span key={t}>{t}<i/></span>)}</div>)}</div></div>
- <section className="category-band"><div className="shell"><div className="band-label">JELAJAHI BIDANG PORTOFOLIO</div><div className="band-grid">{categories.map(c=><Link href={"/portofolio?kategori="+encodeURIComponent(c.name)} key={c.name}><CategoryIcon category={c.name} size={21}/><span>{c.name}</span><ChevronRight size={14}/></Link>)}</div></div></section>
+ return <>
+ <section className="home-hero">
+  <div className="shell hero-composition">
+   <div className="hero-editorial">
+    <Reveal><div className="editorial-label"><span className="editorial-dot"/> Arsip digital madrasah <span className="label-rule"/> Indramayu, ID</div>
+    <SplitHeading lines={["Belajar. Berkarya.","Melampaui batas."]}/>
+    <p className="editorial-lead">Jelajahi karya dan prestasi siswa MAN 1 Indramayu. Sebuah ruang untuk merekam proses, pencapaian, dan potensi generasi madrasah.</p></Reveal>
+    <Reveal delay={.12}><div className="hero-actions"><Link className="button hero-primary" href="/portofolio">Eksplorasi portofolio <ArrowUpRight size={18}/></Link><Link className="button secondary-button" href="/profil">Profil madrasah <ArrowRight size={16}/></Link></div></Reveal>
+    <div className="editorial-note"><BookOpen size={17}/><span>Akademik, riset, keagamaan, seni & olahraga.</span></div>
+   </div>
+   <HeroVisual count={archive.state==="ready"?archive.items.length:null}/>
+  </div>
+  <div className="shell hero-search-dock"><div className="dock-label"><span className="dock-icon"><Search size={20}/></span><div><strong>Temukan karya siswa</strong><small>Cari berdasarkan judul, nama, atau bidang.</small></div></div><SearchForm/></div>
+ </section>
  {stats.length>0&&<section className="stats-section"><div className="shell section"><p className="kicker">MADRASAH DALAM ANGKA</p><div className="stats-grid">{stats.map(s=><div key={s.id}><strong><CountUp value={s.value}/></strong><h3>{s.label}</h3><p>{s.description}</p></div>)}</div></div></section>}
- <section className="shell section"><InView><div className="section-heading"><div><span className="section-pill">Rekam jejak terpilih</span><h2>Portofolio & prestasi siswa.</h2><p>Dokumentasi pencapaian dan proses belajar di luar ruang kelas.</p></div><Link className="button secondary-button" href="/portofolio">Semua portofolio <ArrowRight size={17}/></Link></div></InView><HomeArchive items={archive.items} state={archive.state}/></section>
  <Bento/>
- <section className="shell section cta-wrap"><div className="cta"><div><p className="kicker">MAN 1 INDRAMAYU</p><h2>Kenali madrasah lebih dekat.</h2><p>Temukan ruang pengembangan dan tujuan dokumentasi karya siswa.</p></div><Magnetic><Link className="button light" href="/profil">Profil madrasah <ArrowUpRight size={16}/></Link></Magnetic></div></section></>
+ <section className="shell section archive-home"><div className="section-heading"><div><p className="kicker"><span className="section-index">02</span> / KOLEKSI DIGITAL</p><h2>Rekam jejak siswa.</h2><p>Karya dan pencapaian yang telah disetujui untuk dipublikasikan.</p></div>{archive.items.length>0&&<Link className="button secondary-button" href="/portofolio">Lihat semua <ArrowRight size={17}/></Link>}</div><HomeArchive items={archive.items} state={archive.state}/></section>
+ <section className="shell section archive-guide"><div className="guide-heading"><p className="kicker"><span className="section-index">03</span> / PANDUAN ARSIP</p><h2>Jelajahi sesuai minatmu.</h2></div><div className="guide-grid">{[{Icon:Search,title:"Mulai dari pencarian",copy:"Masukkan judul karya, nama siswa, atau kata kunci.",href:"/portofolio"},{Icon:SlidersHorizontal,title:"Persempit hasil",copy:"Pilih kategori, tingkat prestasi, dan tahun.",href:"/portofolio"},{Icon:FolderOpen,title:"Buka detail karya",copy:"Baca deskripsi dan bagikan tautan portofolio yang tersedia.",href:"/portofolio"}].map(({Icon,title,copy,href},i)=><Link className="guide-item" key={title} href={href}><span className="guide-icon"><Icon size={21}/></span><span className="guide-num">0{i+1}</span><h3>{title}</h3><p>{copy}</p><ArrowUpRight className="guide-arrow" size={17}/></Link>)}</div></section>
+ <section className="shell section cta-wrap"><div className="cta editorial-cta"><div className="cta-copy"><p className="kicker">MAN 1 INDRAMAYU / PROFIL</p><h2>Di balik setiap karya,<br/> ada sebuah perjalanan.</h2><p>Kenali madrasah dan ruang pengembangan potensi siswa.</p><Link className="button light" href="/profil">Kenali madrasah <ArrowUpRight size={17}/></Link></div><div className="cta-art" aria-hidden="true"><span/><span/><span/><BookOpen size={100} strokeWidth={.7}/></div></div></section>
+ </>
 }
