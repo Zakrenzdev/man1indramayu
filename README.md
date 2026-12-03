@@ -45,3 +45,9 @@ Logo berupa ikon buku sementara, bukan lambang resmi. Statistik, program resmi, 
 ## V2 — UI refresh
 
 Hero interaktif dengan miniatur arsip, bento 3+2, palet monokrom, ilustrasi UI dengan CSS, font lokal Inter dan Plus Jakarta Sans, filter langsung kategori/tingkat/tahun, grid/list, sortir, dan berbagi tautan. Ilustrasi hanya menggambarkan navigasi; bukan data prestasi. Status publikasi Supabase tetap dipertahankan.
+
+## V3 — Motion
+
+Tema tetap hitam putih bersih. Stylesheet digabung dalam satu file (`src/app/globals.css`). Animasi: judul hero per kata, latar titik bergerak, hero miring mengikuti kursor, marquee bidang, angka statistik naik, sorot kursor pada kartu, filter arsip beranimasi, transisi halaman, pil navigasi, tombol magnetik, progres scroll, smooth scroll (Lenis). Nonaktif otomatis saat reduced motion.
+
+Jalankan `npm install` (dependensi baru: lenis).
