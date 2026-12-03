@@ -405,7 +405,7 @@ h1,h2,h3,.brand strong{letter-spacing:-.027em;word-spacing:.035em;font-weight:70
 @media(prefers-reduced-motion:reduce){.hero-search-custom,.hs-chevron,.hs-submit{transition:none}}
 
 /* V4.5 — campus photography and reduced mobile chrome */
-.institutional-hero{padding-top:clamp(32px,4vw,58px);padding-bottom:40px}
+.institutional-hero{padding-top:clamp(65px,7.6vw,108px)}
 .institutional-hero .hero-composition{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,56px)}
 .institutional-hero .campus-label{background:#f6f6f7;color:#44444c;border-color:#e4e4e7;padding:6px 10px;font-size:11px;text-transform:none;letter-spacing:0}
 .institutional-hero .hero-editorial h1{margin-top:17px;margin-bottom:15px;letter-spacing:-.032em}
@@ -445,17 +445,15 @@ h1,h2,h3,.brand strong{letter-spacing:-.027em;word-spacing:.035em;font-weight:70
 .campus-field-copy small{font-size:10px;line-height:1.35;color:#55555e}
 .campus-field-arrow{flex:none;color:#686872}
 @media(max-width:900px){
- .institutional-hero{padding-top:31px;padding-bottom:28px}
+ .institutional-hero{padding-top:64px}
  .institutional-hero .hero-composition{grid-template-columns:minmax(0,1fr);gap:20px}
  .hero-campus{width:100%;max-width:600px;margin-inline:auto}
 }
 @media(max-width:760px){
- .utility{display:none}
  .header .header-inner,.header.scrolled .header-inner{min-height:65px}
- .institutional-hero{padding-top:26px}
 }
 @media(max-width:480px){
- .institutional-hero{padding-top:22px;padding-bottom:25px}
+ .institutional-hero{padding-top:49px}
  .institutional-hero .hero-composition{gap:17px}
  .institutional-hero .hero-editorial h1{margin:13px auto 11px;line-height:1.15}
  .institutional-hero .editorial-lead{font-size:13px;line-height:1.65;margin-bottom:15px}
