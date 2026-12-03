@@ -8,7 +8,7 @@ import HeroVisual from "@/components/hero-visual";
 import Bento from "@/components/bento";
 import HomeArchive from "@/components/home-archive";
 import { getPortfolios, getStats } from "@/lib/data";
-import "./hero-search.css";
+import "./animations.css";
 
 export const dynamic="force-dynamic";
 
@@ -21,7 +21,7 @@ export default async function Home(){
     <Reveal><div className="editorial-label institutional-label campus-label hero-award-badge"><Award size={16} strokeWidth={1.7} aria-hidden="true"/> Etalase karya &amp; prestasi siswa</div>
     <h1>Mencetak Generasi Unggul, Berkarakter &amp; Berprestasi.</h1>
     <p className="editorial-lead">Etalase resmi rekam jejak akademik, riset ilmiah madrasah, inovasi teknologi siswa, serta capaian kompetisi tingkat provinsi hingga nasional MAN 1 Indramayu.</p></Reveal>
-    <Reveal delay={.12}><HeroSearch entries={archive.items.map(({id,title,category,level,year,student_or_team,summary})=>({id,title,category,level,year,student_or_team,summary}))} dataState={archive.state}/><div className="hero-actions"><Link className="button secondary-button hero-secondary" href="/portofolio">Lihat Portofolio <ArrowUpRight size={16}/></Link><Link className="hero-text-link" href="/profil">Profil Madrasah <ArrowRight size={16}/></Link></div></Reveal>
+    <Reveal delay={.12}><HeroSearch/><div className="hero-actions"><Link className="button secondary-button hero-secondary" href="/portofolio">Lihat Portofolio <ArrowUpRight size={16}/></Link><Link className="hero-text-link" href="/profil">Profil Madrasah <ArrowRight size={16}/></Link></div></Reveal>
    </div>
    <HeroVisual count={archive.state==="ready"?archive.items.length:null}/>
   </div>
