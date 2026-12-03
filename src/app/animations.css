@@ -1,2 +1,22 @@
 .institutional-hero .hero-award-badge{gap:7px}
 .hero-award-badge svg{width:16px;height:16px;flex:none;color:currentColor}
+
+/* Progressive enhancement: all content remains visible before hydration. */
+.hero-split-line{overflow:hidden}
+.hero-split-inner{display:block}
+.hero-parallax-media,.hero-carousel-slide,.gallery-parallax-media,.about-parallax{position:absolute;inset:0}
+.campus-photo-link,.about-photo{overflow:hidden}
+.hero-carousel-slide{isolation:isolate}
+.count-up{font-variant-numeric:tabular-nums}
+.header .scroll-progress{position:absolute;inset:auto 0 0;height:2px;display:block;pointer-events:none;transform:scaleX(0);transform-origin:left center;z-index:2}
+.header .header-inner{transition:none}
+.portfolio-card:hover,.bento-card:hover{transform:none}
+.gallery-cursor{position:absolute;top:0;left:0;width:54px;height:54px;border-radius:50%;border:1px solid #ffffffa0;opacity:0;pointer-events:none;transform:translate3d(calc(var(--mx,0px) - 27px),calc(var(--my,0px) - 27px),0);transition:opacity .2s;z-index:2}
+@media(min-width:1024px){
+ .header .header-inner,.header.scrolled .header-inner{min-height:86px;height:86px}
+ .landing-v6 .cta-art>svg{animation:none}
+}
+@media(max-width:760px){.header .header-inner,.header.scrolled .header-inner{min-height:65px}}
+@media(min-width:761px) and (max-width:1023px){.header .header-inner,.header.scrolled .header-inner{min-height:66px}}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.gallery-image:hover .gallery-cursor{opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.header .scroll-progress,.gallery-cursor{display:none!important}}
