@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, Search, SlidersHorizontal, FolderOpen } from "lucide-react";
 import Reveal from "@/components/reveal";
-import { SplitHeading, CountUp } from "@/components/motion-kit";
+import { CountUp } from "@/components/motion-kit";
 import SearchForm from "@/components/search";
 import HeroVisual from "@/components/hero-visual";
 import Bento from "@/components/bento";
@@ -13,13 +13,13 @@ export const dynamic="force-dynamic";
 export default async function Home(){
  const [archive,stats]=await Promise.all([getPortfolios(),getStats()]);
  return <>
- <section className="home-hero hero-v5">
+ <section className="home-hero hero-v5 institutional-hero">
   <div className="shell hero-composition">
    <div className="hero-editorial">
-    <Reveal><div className="editorial-label"><span className="editorial-dot"/> PORTOFOLIO MADRASAH <span className="label-rule"/> INDRAMAYU</div>
-    <SplitHeading lines={["Belajar. Berkarya.","Melampaui batas."]}/>
-    <p className="editorial-lead">Ruang digital untuk karya, prestasi, dan perjalanan belajar siswa MAN 1 Indramayu.</p></Reveal>
-    <Reveal delay={.12}><SearchForm/><div className="hero-actions"><Link className="hero-text-link" href="/portofolio">Jelajahi seluruh karya <ArrowUpRight size={16}/></Link><Link className="hero-text-link" href="/profil">Profil madrasah <ArrowRight size={16}/></Link></div></Reveal>
+    <Reveal><div className="editorial-label institutional-label"><span className="editorial-dot" aria-hidden="true"/><span>PORTOFOLIO MADRASAH</span><span className="label-rule" aria-hidden="true"/><span>MAN 1 INDRAMAYU</span></div>
+    <h1>Mencetak Generasi Unggul, Berkarakter &amp; Berprestasi.</h1>
+    <p className="editorial-lead">Etalase resmi rekam jejak akademik, riset ilmiah madrasah, inovasi teknologi siswa, serta capaian kompetisi tingkat provinsi hingga nasional MAN 1 Indramayu.</p></Reveal>
+    <Reveal delay={.12}><SearchForm/><div className="hero-actions"><Link className="button secondary-button" href="/portofolio">Lihat Portofolio <ArrowUpRight size={16}/></Link><Link className="hero-text-link" href="/profil">Profil Madrasah <ArrowRight size={16}/></Link></div></Reveal>
    </div>
    <HeroVisual count={archive.state==="ready"?archive.items.length:null}/>
   </div>

@@ -286,3 +286,59 @@ h1,h2,h3,.brand strong{letter-spacing:-.027em;word-spacing:.035em;font-weight:70
 .atlas-foot{padding-top:14px;padding-bottom:2px}
 @media(max-width:900px){.hero-v5 .hero-composition{grid-template-columns:1fr;gap:26px;max-width:680px}.hero-v5 .hero-editorial{text-align:center}.hero-v5 .editorial-label,.hero-v5 .hero-actions,.hero-v5 .sl{justify-content:center}.hero-v5 .editorial-lead,.hero-v5 .search-form{margin-inline:auto}.hero-v5 .hero-editorial h1{font-size:clamp(32px,7.5vw,56px)}}
 @media(max-width:480px){.hero-v5{padding:30px 0 24px}.hero-v5 .hero-editorial h1{font-size:clamp(30px,8.4vw,40px);margin:17px 0 12px}.hero-v5 .editorial-lead{font-size:14px;margin-bottom:18px}.hero-v5 .hero-actions{gap:14px;margin-top:12px}.hero-text-link{font-size:11px}.hero-atlas{padding:9px;border-radius:14px}.atlas-tile{padding:10px}.atlas-art{height:72px}.atlas-art svg{width:36px;height:36px}.atlas-art span{width:55px;height:55px;border-radius:15px}.atlas-tile strong{font-size:13px}.atlas-tile small{font-size:10px}.atlas-head,.atlas-foot{font-size:9px}.hero-v5 .search-form .button{font-size:11px;padding-inline:10px}.hero-v5 .select-field{min-width:0}.hero-v5 .search-form select{font-size:12px}}
+
+/* V4.3 — institutional brand and hero; scoped to header/home only */
+.header .brand-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:3px}
+.header .brand-mobile-tag{display:inline-flex;align-items:center;white-space:nowrap;padding:3px 5px;border:1px solid #e4e4e7;background:#f5f5f6;border-radius:4px;font-size:8px;font-weight:700;letter-spacing:.035em;line-height:1.15;color:#45454b}
+.header .brand small{font-family:"Inter Variable",Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;font-size:11px;font-weight:450;line-height:1.3;color:#71717a;margin-top:4px}
+.header .brand-copy{min-width:0}
+.institutional-hero{padding:clamp(48px,6vw,86px) 0}
+.institutional-hero .hero-composition{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(26px,4vw,64px);align-items:center}
+.institutional-hero .institutional-label{display:inline-flex;max-width:100%;width:fit-content;flex-wrap:nowrap;align-items:center;gap:8px;border:1px solid #e5e5e7;border-radius:999px;padding:7px 12px;background:#fafafa;font-size:10px;line-height:1.3;font-weight:650;letter-spacing:.04em;color:#52525b}
+.institutional-label .editorial-dot{flex:none;width:6px;height:6px;background:#52525b}
+.institutional-label .label-rule{flex:none;height:12px;margin:0 1px}
+.institutional-hero .hero-editorial h1{font-size:clamp(39px,4.2vw,63px);font-weight:750;letter-spacing:-.038em;word-spacing:normal;line-height:1.12;margin:22px 0 18px;max-width:690px;text-wrap:balance}
+.institutional-hero .editorial-lead{max-width:580px;font-size:15px;line-height:1.78;margin-bottom:25px;text-wrap:pretty}
+.institutional-hero .hero-actions{gap:14px;margin-top:14px;align-items:center}
+.institutional-hero .hero-actions .button{min-height:42px}
+.institutional-hero .hero-atlas{background:#f7f7f8}
+.institutional-hero .atlas-tile{min-height:164px}
+.institutional-hero .atlas-art{height:85px}
+@media (min-width:1001px) and (max-width:1160px){
+.header .header-inner{gap:14px}.header .nav>a{padding:8px 8px;font-size:12px}.header .header-action{font-size:12px;padding-inline:12px}
+}
+@media (max-width:1000px){
+.institutional-hero .hero-composition{gap:28px}
+}
+@media (max-width:900px){
+.institutional-hero{padding:44px 0 30px}
+.institutional-hero .hero-composition{grid-template-columns:minmax(0,1fr);max-width:680px}
+.institutional-hero .hero-editorial h1{font-size:clamp(34px,6.5vw,54px);margin-inline:auto}
+.institutional-hero .editorial-lead{margin-inline:auto}
+.institutional-hero .institutional-label{margin-inline:auto}
+.institutional-hero .hero-atlas{width:100%}
+}
+@media (max-width:760px){
+.header .brand-title{gap:5px;row-gap:3px}
+.header .brand-mobile-tag{font-size:7.5px;padding:3px 4px}
+.header .brand small{font-size:10px;letter-spacing:0;white-space:normal}
+}
+@media (max-width:480px){
+.institutional-hero{padding:32px 0 25px}
+.institutional-hero .hero-composition{gap:23px}
+.institutional-hero .institutional-label{font-size:9px;gap:6px;padding:7px 10px;letter-spacing:.015em}
+.institutional-hero .hero-editorial h1{font-size:clamp(29px,8.1vw,39px);line-height:1.15;letter-spacing:-.035em;margin:17px auto 13px}
+.institutional-hero .editorial-lead{font-size:13px;line-height:1.72;margin-bottom:19px}
+.institutional-hero .hero-actions{gap:12px;margin-top:12px}
+.institutional-hero .hero-actions .button{min-height:39px;font-size:11px;padding:8px 11px}
+.institutional-hero .hero-text-link{font-size:11px}
+.institutional-hero .atlas-tile{min-height:130px}
+.institutional-hero .atlas-art{height:68px}
+}
+@media (max-width:360px){
+.header .brand-title{gap:4px}
+.header .brand-mobile-tag{font-size:7px}
+.header .brand small{font-size:9px}
+.institutional-hero .institutional-label{font-size:8.5px;padding:6px 8px;gap:5px}
+.institutional-hero .hero-editorial h1{font-size:29px}
+}

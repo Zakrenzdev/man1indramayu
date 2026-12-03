@@ -13,7 +13,7 @@ const nav=[
  {name:"Profil Madrasah",href:"/profil",description:"Mengenal MAN 1 Indramayu",icon:School}
 ];
 export function Brand({mobileDetail=false}:{mobileDetail?:boolean}){
- return <Link className="brand" href="/" aria-label="MAN 1 Indramayu, beranda"><span className="brand-mark"><GraduationCap size={22} strokeWidth={1.65}/></span><span className="brand-copy"><span className="brand-title"><strong>MAN 1 Indramayu</strong>{mobileDetail&&<span className="brand-mobile-tag">Negeri</span>}</span><small>PORTOFOLIO MADRASAH</small></span></Link>
+ return <Link className="brand" href="/" aria-label="MAN 1 Indramayu, beranda"><span className="brand-mark"><GraduationCap size={22} strokeWidth={1.65}/></span><span className="brand-copy"><span className="brand-title"><strong>MAN 1 Indramayu</strong>{mobileDetail&&<span className="brand-mobile-tag">AKREDITASI A</span>}</span><small>{mobileDetail?"Kementerian Agama Kab. Indramayu":"PORTOFOLIO MADRASAH"}</small></span></Link>
 }
 export default function Header(){
  const pathname=usePathname();
