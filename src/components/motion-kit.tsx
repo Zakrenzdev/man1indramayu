@@ -27,11 +27,66 @@ export function SmoothScroll(){
 
 export function ScrollProgress(){
  const ref=useRef<HTMLDivElement>(null);
- const reduce=useReducedMotion();
  useGSAP(()=>{
-  if(!ref.current||reduce||window.matchMedia(animation.reduced).matches)return;
-  gsap.fromTo(ref.current,{scaleX:0},{scaleX:1,ease:"none",scrollTrigger:{start:0,end:()=>ScrollTrigger.maxScroll(window),scrub:true,invalidateOnRefresh:true}});
- },{scope:ref,dependencies:[reduce],revertOnUpdate:true});
+  const bar=ref.current;
+  if(!bar)return;
+  const root=document.documentElement;
+  let frame=0;
+  let disposed=false;
+
+  // Only ScrollTrigger observes scrolling. Read the actual document range
+  // rather than a section's start/end or an initial height snapshot.
+  const sync=()=>{
+   const max=root.scrollHeight-window.innerHeight;
+   const y=window.scrollY;
+   const progress=max<=0?0:y>=max-.5?1:Math.max(0,Math.min(1,y/max));
+   bar.style.transform=`scaleX(${progress})`;
+  };
+  const trigger=ScrollTrigger.create({
+   trigger:root,
+   start:0,
+   end:"max",
+   scrub:true,
+   invalidateOnRefresh:true,
+   onUpdate:sync,
+   onRefresh:sync,
+  });
+  const scheduleRefresh=()=>{
+   if(disposed||frame)return;
+   frame=requestAnimationFrame(()=>{
+    frame=0;
+    if(disposed)return;
+    ScrollTrigger.refresh();
+    sync();
+   });
+  };
+  // Load capture also catches lazy images arriving after the window load.
+  window.addEventListener("load",scheduleRefresh);
+  document.addEventListener("load",scheduleRefresh,true);
+  window.addEventListener("resize",scheduleRefresh);
+  window.addEventListener("orientationchange",scheduleRefresh);
+  const observer=typeof ResizeObserver==="undefined"?null:new ResizeObserver(scheduleRefresh);
+  observer?.observe(root);
+  observer?.observe(document.body);
+  document.fonts?.ready.then(scheduleRefresh);
+  document.fonts?.addEventListener("loadingdone",scheduleRefresh);
+  sync();
+  scheduleRefresh();
+  // Lenis already calls ScrollTrigger.update(); no additional scroll listener.
+  // Without Lenis (reduced motion), progress follows native scroll directly.
+  return()=>{
+   disposed=true;
+   cancelAnimationFrame(frame);
+   observer?.disconnect();
+   window.removeEventListener("load",scheduleRefresh);
+   document.removeEventListener("load",scheduleRefresh,true);
+   window.removeEventListener("resize",scheduleRefresh);
+   window.removeEventListener("orientationchange",scheduleRefresh);
+   document.fonts?.removeEventListener("loadingdone",scheduleRefresh);
+   trigger.kill();
+   bar.style.removeProperty("transform");
+  };
+ },{scope:ref});
  return <div ref={ref} className="scroll-progress" aria-hidden="true"/>;
 }
 

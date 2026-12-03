@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ArrowRight, GraduationCap, House, LibraryBig, Layers3, School, MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useMotionValueEvent } from "motion/react";
-import { Magnetic, ScrollProgress } from "./motion-kit";
+import { Magnetic } from "./motion-kit";
 import { animation } from "@/lib/animation-config";
 
 const nav=[
@@ -48,7 +48,6 @@ export default function Header(){
     <span className="menu-glyph" aria-hidden="true"><i/><i/><i/></span>
    </button>
   </motion.div>
-  <ScrollProgress/>
   <AnimatePresence initial={false}>{open&&<motion.div className="mobile-menu-layer" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduce?0:.18}}>
    <button className="mobile-menu-scrim" tabIndex={-1} aria-label="Tutup menu" onClick={()=>{setOpen(false);buttonRef.current?.focus()}}/>
    <motion.nav id="mobile-navigation" aria-label="Navigasi perangkat seluler" className="mobile-menu-panel" initial={reduce?false:{opacity:0,y:-9,scale:.985}} animate={{opacity:1,y:0,scale:1}} exit={reduce?{opacity:0}:{opacity:0,y:-7,scale:.985}} transition={{duration:reduce?0:.24,ease:[.22,1,.36,1]}}>

@@ -23,7 +23,7 @@ h1,h2,h3,.brand strong{font-family:"Plus Jakarta Sans Variable","Inter Variable"
 html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important}.lenis-smooth{scroll-behavior:auto!important}
 ::selection{background:#18181b;color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #18181b;outline-offset:3px}
-.scroll-progress{position:fixed;inset:0 0 auto 0;height:2px;background:#18181b;transform-origin:0 50%;z-index:80}
+.scroll-progress{position:fixed;top:0;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:#18181b;transform:scaleX(0);transform-origin:left center;z-index:80;pointer-events:none}
 .magnetic{display:inline-block}
 
 /* header */
@@ -199,7 +199,7 @@ h1,h2,h3,.brand strong{letter-spacing:-.027em;word-spacing:.035em;font-weight:70
 }
 @media(max-width:360px){.shell{width:calc(100% - 28px)}.hero-editorial h1{font-size:34px}.hero-actions .button{font-size:11px;padding-inline:10px}.bento-grid{grid-template-columns:1fr}.bento-item{grid-column:span 1}.bento-card,.bento-3 .bento-card{min-height:0}.bento-4 .bento-card{display:flex}.bento-4 .bento-art{margin:7px}.bento-4 .bento-copy{padding:0 12px 14px}.collection-links>a>svg{display:none}.hero-search-dock .search-form{grid-template-columns:1fr}.hero-search-dock .search-field{grid-column:auto}}
 @media(hover:none),(pointer:coarse){.button:hover svg,.portfolio-card:hover,.bento-card:hover,.filter:hover,.profile-panels>div:hover,.window-tile:hover{transform:none}.portfolio-card:hover::after,.bento-card:hover::after{opacity:0}.brand:hover .brand-mark{transform:none}}
-@media(prefers-reduced-motion:reduce){.hero-editorial .swi{transform:none!important}.scroll-progress{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-editorial .swi{transform:none!important}}
 
 /* V4.1 — mobile header only; desktop and footer retain V4 */
 .brand-title{display:contents}.brand-mobile-tag,.mobile-menu-layer{display:none}
