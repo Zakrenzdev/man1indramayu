@@ -13,18 +13,16 @@ export const dynamic="force-dynamic";
 export default async function Home(){
  const [archive,stats]=await Promise.all([getPortfolios(),getStats()]);
  return <>
- <section className="home-hero">
+ <section className="home-hero hero-v5">
   <div className="shell hero-composition">
    <div className="hero-editorial">
-    <Reveal><div className="editorial-label"><span className="editorial-dot"/> Arsip digital madrasah <span className="label-rule"/> Indramayu, ID</div>
+    <Reveal><div className="editorial-label"><span className="editorial-dot"/> PORTOFOLIO MADRASAH <span className="label-rule"/> INDRAMAYU</div>
     <SplitHeading lines={["Belajar. Berkarya.","Melampaui batas."]}/>
-    <p className="editorial-lead">Jelajahi karya dan prestasi siswa MAN 1 Indramayu. Sebuah ruang untuk merekam proses, pencapaian, dan potensi generasi madrasah.</p></Reveal>
-    <Reveal delay={.12}><div className="hero-actions"><Link className="button hero-primary" href="/portofolio">Eksplorasi portofolio <ArrowUpRight size={18}/></Link><Link className="button secondary-button" href="/profil">Profil madrasah <ArrowRight size={16}/></Link></div></Reveal>
-    <div className="editorial-note"><BookOpen size={17}/><span>Akademik, riset, keagamaan, seni & olahraga.</span></div>
+    <p className="editorial-lead">Ruang digital untuk karya, prestasi, dan perjalanan belajar siswa MAN 1 Indramayu.</p></Reveal>
+    <Reveal delay={.12}><SearchForm/><div className="hero-actions"><Link className="hero-text-link" href="/portofolio">Jelajahi seluruh karya <ArrowUpRight size={16}/></Link><Link className="hero-text-link" href="/profil">Profil madrasah <ArrowRight size={16}/></Link></div></Reveal>
    </div>
    <HeroVisual count={archive.state==="ready"?archive.items.length:null}/>
   </div>
-  <div className="shell hero-search-dock"><div className="dock-label"><span className="dock-icon"><Search size={20}/></span><div><strong>Temukan karya siswa</strong><small>Cari berdasarkan judul, nama, atau bidang.</small></div></div><SearchForm/></div>
  </section>
  {stats.length>0&&<section className="stats-section"><div className="shell section"><p className="kicker">MADRASAH DALAM ANGKA</p><div className="stats-grid">{stats.map(s=><div key={s.id}><strong><CountUp value={s.value}/></strong><h3>{s.label}</h3><p>{s.description}</p></div>)}</div></div></section>}
  <Bento/>
